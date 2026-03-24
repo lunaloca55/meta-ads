@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Manager</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;500;600;700&display=swap');
+
+  :root {
+    --meta-blue: #1877F2;
+    --meta-blue-hover: #166FE5;
+    --meta-blue-light: #E7F3FF;
+    --meta-green: #31A24C;
+    --meta-red: #FA383E;
+    --meta-orange: #F7B928;
+    --bg-primary: #F0F2F5;
+    --bg-white: #FFFFFF;
+    --bg-hover: #F2F3F5;
+    --bg-selected: #ECF3FF;
+    --text-primary: #1C1E21;
+    --text-secondary: #65676B;
+    --text-tertiary: #8A8D91;
+    --border-color: #CED0D4;
+    --border-light: #E4E6EB;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.1);
+    --shadow-md: 0 2px 12px rgba(0,0,0,0.15);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 13px;
+    line-height: 1.34;
+    overflow-x: hidden;
+  }
+
+  /* ===== TOP NAVIGATION BAR ===== */
+  .top-nav {
+    height: 56px;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-left { display: flex; align-items: center; gap: 8px; }
+  .meta-logo {
+    width: 40px; height: 40px;
+    background: var(--meta-blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .meta-logo svg { width: 24px; height: 24px; fill: white; }
+  .nav-breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    margin-left: 12px;
+    font-size: 13px;
+  }
+  .nav-breadcrumb span { color: var(--text-secondary); cursor: pointer; }
+  .nav-breadcrumb span:hover { text-decoration: underline; }
+  .nav-breadcrumb .sep { color: var(--text-tertiary); cursor: default; }
+  .nav-breadcrumb .sep:hover { text-decoration: none; }
+  .nav-breadcrumb .current { color: var(--text-primary); font-weight: 600; }
+  .nav-right {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--bg-hover);
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-primary);
+    transition: background 0.15s;
+    position: relative;
+  }
+  .nav-icon-btn:hover { background: #E4E6EB; }
+  .nav-icon-btn svg { width: 20px; height: 20px; }
+  .notif-badge {
+    position: absolute; top: 2px; right: 2px;
+    width: 16px; height: 16px;
+    background: var(--meta-red);
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* ===== SECONDARY NAV ===== */
+  .secondary-nav {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 16px;
+    display: flex;
+    align-items: stretch;
+    height: 44px;
+  }
+  .sec-nav-tabs {
+    display: flex; gap: 0;
+  }
+  .sec-nav-tab {
+    padding: 0 16px;
+    display: flex; align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .sec-nav-tab:hover { color: var(--meta-blue); background: var(--bg-hover); }
+  .sec-nav-tab.active {
+    color: var(--meta-blue);
+    border-bottom-color: var(--meta-blue);
+    font-weight: 600;
+  }
+
+  /* ===== TOOLBAR ===== */
+  .toolbar {
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .toolbar-group {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .toolbar-divider {
+    width: 1px; height: 28px;
+    background: var(--border-light);
+    margin: 0 4px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0 12px; height: 36px;
+    border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; border: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn-primary {
+    background: var(--meta-blue);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--meta-blue-hover); }
+  .btn-secondary {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+  }
+  .btn-secondary:hover { background: #E4E6EB; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover { background: var(--bg-hover); }
+  .btn-green { background: var(--meta-green); color: white; }
+  .btn-green:hover { background: #2B9243; }
+
+  .search-box {
+    display: flex; align-items: center;
+    background: var(--bg-primary);
+    border-radius: 20px;
+    padding: 0 12px;
+    height: 36px;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    min-width: 220px;
+  }
+  .search-box:focus-within {
+    border-color: var(--meta-blue);
+    background: white;
+    box-shadow: 0 0 0 2px var(--meta-blue-light);
+  }
+  .search-box svg { width: 16px; height: 16px; color: var(--text-tertiary); flex-shrink: 0; }
+  .search-box input {
+    border: none; background: transparent;
+    outline: none; font-size: 13px;
+    margin-left: 8px; width: 100%;
+    color: var(--text-primary);
+  }
+
+  .date-picker {
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 12px; height: 36px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-left: auto;
+  }
+  .date-picker:hover { background: var(--bg-hover); }
+  .date-picker svg { width: 16px; height: 16px; color: var(--text-secondary); }
+
+  /* ===== FILTER BAR ===== */
+  .filter-bar {
+    padding: 8px 16px;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .filter-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+  }
+  .filter-chip:hover { border-color: var(--meta-blue); color: var(--meta-blue); }
+  .filter-chip.active { border-color: var(--meta-blue); background: var(--meta-blue-light); color: var(--meta-blue); }
+  .filter-chip svg { width: 14px; height: 14px; }
+
+  /* ===== METRICS SUMMARY BAR ===== */
+  .metrics-bar {
+    padding: 12px 16px;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    gap: 32px;
+    overflow-x: auto;
+  }
+  .metric-item {
+    display: flex; flex-direction: column; gap: 2px;
+    min-width: 100px;
+  }
+  .metric-label { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; }
+  .metric-value { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+  .metric-change {
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; gap: 2px;
+  }
+  .metric-change.up { color: var(--meta-green); }
+  .metric-change.down { color: var(--meta-red); }
+
+  /* ===== DATA TABLE ===== */
+  .table-container {
+    margin: 0;
+    background: var(--bg-white);
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+  }
+  thead { position: sticky; top: 0; z-index: 10; }
+  th {
+    background: #F7F8FA;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-light);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  th:hover { background: #EBEDF0; }
+  th .sort-icon { display: inline-block; margin-left: 4px; opacity: 0.4; font-size: 10px; }
+  th.sorted .sort-icon { opacity: 1; color: var(--meta-blue); }
+  th.num { text-align: right; }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: var(--bg-hover); }
+  tr.selected td { background: var(--bg-selected); }
+
+  .row-checkbox {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .row-checkbox:hover { border-color: var(--meta-blue); }
+  .row-checkbox.checked {
+    background: var(--meta-blue);
+    border-color: var(--meta-blue);
+  }
+  .row-checkbox.checked::after {
+    content: '✓'; color: white; font-size: 11px; font-weight: 700;
+  }
+
+  .campaign-name {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 500; color: var(--meta-blue);
+    cursor: pointer;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .campaign-name:hover { text-decoration: underline; }
+
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .status-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .status-active { background: #E6F4EA; color: #137333; }
+  .status-active .dot { background: #137333; }
+  .status-paused { background: #FFF3E0; color: #E65100; }
+  .status-paused .dot { background: #E65100; }
+  .status-draft { background: #F0F0F0; color: #666; }
+  .status-draft .dot { background: #999; }
+  .status-error { background: #FDECEA; color: #C62828; }
+  .status-error .dot { background: #C62828; }
+  .status-completed { background: #E8EAF6; color: #283593; }
+  .status-completed .dot { background: #283593; }
+
+  .delivery-col {
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .delivery-status { font-size: 12px; font-weight: 500; }
+  .delivery-sub { font-size: 11px; color: var(--text-tertiary); }
+
+  .toggle-switch {
+    width: 40px; height: 22px;
+    background: #CCC;
+    border-radius: 11px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle-switch.on { background: var(--meta-blue); }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 2px; left: 2px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .toggle-switch.on::after { transform: translateX(18px); }
+
+  .sparkline-cell {
+    width: 80px; height: 30px;
+    position: relative;
+  }
+  .sparkline-cell svg { width: 100%; height: 100%; }
+
+  /* ===== PAGINATION ===== */
+  .pagination-bar {
+    padding: 12px 16px;
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .pagination-controls {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .page-btn {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .page-btn:hover { background: var(--bg-hover); }
+  .page-btn.active { background: var(--meta-blue); color: white; border-color: var(--meta-blue); }
+  .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ===== SIDE PANEL (Preview) ===== */
+  .side-panel-overlay {
+    display: none;
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 200;
+  }
+  .side-panel-overlay.open { display: block; }
+  .side-panel {
+    position: fixed;
+    top: 0; right: -440px; bottom: 0;
+    width: 440px;
+    background: white;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+    z-index: 201;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .side-panel.open { right: 0; }
+  .panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel-header h3 { font-size: 16px; font-weight: 600; }
+  .panel-close {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: none; background: var(--bg-hover);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--text-secondary);
+  }
+  .panel-close:hover { background: #E4E6EB; }
+  .panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+  }
+  .panel-section { margin-bottom: 24px; }
+  .panel-section-title { font-size: 11px; font-weight: 600; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+  .panel-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .panel-stat {
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+  }
+  .panel-stat .label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; }
+  .panel-stat .value { font-size: 16px; font-weight: 700; }
+  .panel-chart-placeholder {
+    width: 100%; height: 160px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ===== CREATE CAMPAIGN MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 12px;
+    width: 560px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.2s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-header h2 { font-size: 20px; font-weight: 700; }
+  .modal-body { padding: 20px 24px; }
+  .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-primary); }
+  .form-sublabel { font-size: 12px; color: var(--text-tertiary); margin-bottom: 8px; }
+  .form-input {
+    width: 100%; height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--meta-blue); box-shadow: 0 0 0 2px var(--meta-blue-light); }
+  .form-select {
+    width: 100%; height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    outline: none;
+  }
+  .objective-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .objective-card {
+    padding: 12px;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .objective-card:hover { border-color: var(--meta-blue); background: var(--meta-blue-light); }
+  .objective-card.selected { border-color: var(--meta-blue); background: var(--meta-blue-light); }
+  .objective-card .obj-icon { font-size: 24px; margin-bottom: 4px; }
+  .objective-card .obj-name { font-size: 12px; font-weight: 600; }
+
+  /* ===== TOAST NOTIFICATIONS ===== */
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .toast {
+    padding: 12px 20px;
+    background: #1C1E21;
+    color: white;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
+    display: flex; align-items: center; gap: 8px;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-8px); } }
+
+  /* ===== COLUMN RESIZE ===== */
+  th .resize-handle {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 4px;
+    cursor: col-resize;
+    background: transparent;
+  }
+  th .resize-handle:hover { background: var(--meta-blue); }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #C4C4C4; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #A0A0A0; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .toolbar { padding: 8px; }
+    .metrics-bar { gap: 16px; padding: 8px; }
+    .side-panel { width: 100%; }
+  }
+
+  .budget-bar-bg {
+    width: 80px; height: 6px;
+    background: #E4E6EB;
+    border-radius: 3px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .budget-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+
+  .inline-edit {
+    border: 1px solid transparent;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: text;
+    transition: all 0.15s;
+    display: inline-block;
+    min-width: 60px;
+    font-variant-numeric: tabular-nums;
+  }
+  .inline-edit:hover { border-color: var(--border-color); background: var(--bg-primary); }
+  .inline-edit:focus { border-color: var(--meta-blue); background: white; outline: none; box-shadow: 0 0 0 2px var(--meta-blue-light); }
+
+  .dropdown-menu {
+    position: absolute;
+    top: 100%; right: 0;
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-light);
+    min-width: 200px;
+    padding: 6px 0;
+    z-index: 50;
+    display: none;
+  }
+  .dropdown-menu.show { display: block; }
+  .dropdown-item {
+    padding: 8px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    color: var(--text-primary);
+  }
+  .dropdown-item:hover { background: var(--bg-hover); }
+  .dropdown-item.danger { color: var(--meta-red); }
+  .dropdown-item svg { width: 16px; height: 16px; }
+
+  .tab-level-bar {
+    display: flex;
+    background: var(--bg-primary);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    gap: 2px;
+  }
+  .tab-level-btn {
+    padding: 6px 16px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .tab-level-btn.active {
+    background: white;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-level-btn:hover:not(.active) { color: var(--text-primary); }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+  <div class="nav-left">
+    <div class="meta-logo">
+      <svg viewBox="0 0 36 36"><path d="M18 2C9.16 2 2 8.27 2 15.92c0 4.38 2.16 8.27 5.54 10.82V34l7.07-3.88c1.08.3 2.22.46 3.39.46 8.84 0 16-6.27 16-13.92S26.84 2 18 2z"/></svg>
+    </div>
+    <div class="nav-breadcrumb">
+      <span>Business Suite</span>
+      <span class="sep">›</span>
+      <span>All tools</span>
+      <span class="sep">›</span>
+      <span class="current">Ads Manager</span>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" title="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="Notifications">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-badge">3</span>
+    </button>
+    <button class="nav-icon-btn" title="Help">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5"/></svg>
+    </button>
+    <div class="avatar" title="Megan's Workspace">MC</div>
+  </div>
+</div>
+
+<!-- SECONDARY NAV -->
+<div class="secondary-nav">
+  <div class="sec-nav-tabs">
+    <div class="sec-nav-tab active" data-tab="campaigns">Campaigns</div>
+    <div class="sec-nav-tab" data-tab="adsets">Ad sets</div>
+    <div class="sec-nav-tab" data-tab="ads">Ads</div>
+  </div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-group">
+    <button class="btn btn-green" onclick="openCreateModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      Create
+    </button>
+    <button class="btn btn-secondary" id="duplicateBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Duplicate
+    </button>
+    <button class="btn btn-secondary" id="editBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Edit
+    </button>
+  </div>
+  <div class="toolbar-divider"></div>
+  <div class="toolbar-group" style="position:relative">
+    <button class="btn btn-ghost" onclick="toggleDropdown('moreMenu')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+      More
+    </button>
+    <div class="dropdown-menu" id="moreMenu">
+      <div class="dropdown-item" onclick="showToast('Exported to CSV')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </div>
+      <div class="dropdown-item" onclick="showToast('Report scheduled')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Schedule Report
+      </div>
+      <div class="dropdown-item" onclick="showToast('Rules page coming soon')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Automated Rules
+      </div>
+      <div class="dropdown-item danger" onclick="handleDelete()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Delete
+      </div>
+    </div>
+  </div>
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="text" placeholder="Search campaigns" id="searchInput" oninput="filterTable()">
+  </div>
+  <div class="toolbar-group" style="margin-left:auto;">
+    <div class="tab-level-bar">
+      <button class="tab-level-btn active" data-view="campaigns" onclick="switchView(this)">Campaigns</button>
+      <button class="tab-level-btn" data-view="adsets" onclick="switchView(this)">Ad Sets</button>
+      <button class="tab-level-btn" data-view="ads" onclick="switchView(this)">Ads</button>
+    </div>
+  </div>
+  <div class="date-picker" onclick="showToast('Date range: Last 7 days')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>Mar 16 – Mar 22, 2026</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-chip active" onclick="toggleFilter(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+    All campaigns
+  </div>
+  <div class="filter-chip" onclick="toggleFilter(this)">Active</div>
+  <div class="filter-chip" onclick="toggleFilter(this)">Paused</div>
+  <div class="filter-chip" onclick="toggleFilter(this)">Draft</div>
+  <div class="filter-chip" onclick="toggleFilter(this)">Completed</div>
+  <div class="filter-chip" onclick="toggleFilter(this)">Errors</div>
+  <div class="filter-chip" onclick="showToast('Column customization coming soon')" style="margin-left:auto;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Columns
+  </div>
+  <div class="filter-chip" onclick="showToast('Breakdown applied')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    Breakdown
+  </div>
+</div>
+
+<!-- METRICS SUMMARY -->
+<div class="metrics-bar" id="metricsBar">
+  <!-- Populated by JS -->
+</div>
+
+<!-- DATA TABLE -->
+<div class="table-container">
+  <table id="campaignTable">
+    <thead>
+      <tr>
+        <th style="width:40px"><div class="row-checkbox" id="selectAll" onclick="toggleSelectAll()"></div></th>
+        <th style="width:50px">Off/On</th>
+        <th style="width:270px" class="sorted" onclick="sortTable('name')">Campaign Name <span class="sort-icon">▲</span></th>
+        <th onclick="sortTable('delivery')">Delivery <span class="sort-icon">⇅</span></th>
+        <th onclick="sortTable('objective')">Objective <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('budget')">Budget <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('spent')">Amount Spent <span class="sort-icon">⇅</span></th>
+        <th style="width:100px">Budget Used</th>
+        <th class="num" onclick="sortTable('results')">Results <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('reach')">Reach <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('impressions')">Impressions <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('cpc')">CPC <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('cpm')">CPM <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('ctr')">CTR <span class="sort-icon">⇅</span></th>
+        <th class="num" onclick="sortTable('roas')">ROAS <span class="sort-icon">⇅</span></th>
+        <th>Trend</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <!-- Populated by JS -->
+    </tbody>
+  </table>
+</div>
+
+<!-- PAGINATION -->
+<div class="pagination-bar">
+  <span id="rowCount">Showing 10 of 10 campaigns</span>
+  <div class="pagination-controls">
+    <button class="page-btn" disabled>‹</button>
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <button class="page-btn">›</button>
+  </div>
+</div>
+
+<!-- SIDE PANEL -->
+<div class="side-panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+<div class="side-panel" id="sidePanel">
+  <div class="panel-header">
+    <h3 id="panelTitle">Campaign Details</h3>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <div class="panel-body" id="panelBody">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- CREATE CAMPAIGN MODAL -->
+<div class="modal-overlay" id="createModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Create New Campaign</h2>
+      <button class="panel-close" onclick="closeCreateModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Campaign Name</label>
+        <input class="form-input" type="text" id="newCampaignName" placeholder="e.g., Spring Sale 2026" value="">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Buying Type</label>
+        <select class="form-select" id="buyingType">
+          <option>Auction</option>
+          <option>Reach and frequency</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Campaign Objective</label>
+        <p class="form-sublabel">Choose the objective that best aligns with your business goals.</p>
+        <div class="objective-grid" id="objectiveGrid">
+          <div class="objective-card" onclick="selectObjective(this, 'Awareness')">
+            <div class="obj-icon">👁️</div>
+            <div class="obj-name">Awareness</div>
+          </div>
+          <div class="objective-card" onclick="selectObjective(this, 'Traffic')">
+            <div class="obj-icon">🔗</div>
+            <div class="obj-name">Traffic</div>
+          </div>
+          <div class="objective-card selected" onclick="selectObjective(this, 'Engagement')">
+            <div class="obj-icon">💬</div>
+            <div class="obj-name">Engagement</div>
+          </div>
+          <div class="objective-card" onclick="selectObjective(this, 'Leads')">
+            <div class="obj-icon">📋</div>
+            <div class="obj-name">Leads</div>
+          </div>
+          <div class="objective-card" onclick="selectObjective(this, 'App promotion')">
+            <div class="obj-icon">📱</div>
+            <div class="obj-name">App promotion</div>
+          </div>
+          <div class="objective-card" onclick="selectObjective(this, 'Sales')">
+            <div class="obj-icon">🛒</div>
+            <div class="obj-name">Sales</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Campaign Spending Limit (Optional)</label>
+        <input class="form-input" type="text" placeholder="$0.00" id="campaignBudgetInput">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Special Ad Categories</label>
+        <select class="form-select">
+          <option>None</option>
+          <option>Credit</option>
+          <option>Employment</option>
+          <option>Housing</option>
+          <option>Social issues, elections or politics</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeCreateModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="createCampaign()">Create Campaign</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ===== CAMPAIGN DATA =====
+const campaigns = [
+  { id: 1, name: "🌸 Spring Collection – Lookalike US", active: true, delivery: "Active", deliverySub: "Learning", objective: "Sales", budget: 5000, spent: 3247.82, results: 1842, reach: 284510, impressions: 512340, cpc: 0.87, cpm: 6.34, ctr: 3.62, roas: 4.21, trend: [20,35,28,42,38,55,50] },
+  { id: 2, name: "🔥 Flash Sale Retargeting Q1", active: true, delivery: "Active", deliverySub: "Delivering normally", objective: "Sales", budget: 2500, spent: 1893.44, results: 972, reach: 98420, impressions: 178650, cpc: 1.12, cpm: 10.60, ctr: 2.81, roas: 5.83, trend: [40,38,45,42,48,52,55] },
+  { id: 3, name: "📰 Blog Content Boost – March", active: true, delivery: "Active", deliverySub: "Delivering normally", objective: "Traffic", budget: 800, spent: 534.21, results: 12450, reach: 156300, impressions: 234100, cpc: 0.04, cpm: 2.28, ctr: 5.32, roas: 0, trend: [10,15,22,18,25,30,28] },
+  { id: 4, name: "🎯 Lead Gen – Free Consultation", active: true, delivery: "Active", deliverySub: "Learning limited", objective: "Leads", budget: 3000, spent: 2108.65, results: 387, reach: 142670, impressions: 298400, cpc: 2.45, cpm: 7.07, ctr: 1.89, roas: 0, trend: [30,25,35,32,28,40,38] },
+  { id: 5, name: "🏠 Housing Listings – Broad", active: false, delivery: "Paused", deliverySub: "Paused by user", objective: "Leads", budget: 1500, spent: 892.30, results: 156, reach: 67840, impressions: 124500, cpc: 3.21, cpm: 7.17, ctr: 1.54, roas: 0, trend: [25,30,28,22,18,15,0] },
+  { id: 6, name: "✨ Brand Awareness – Women 25-44", active: true, delivery: "Active", deliverySub: "Delivering normally", objective: "Awareness", budget: 4000, spent: 2876.50, results: 0, reach: 487200, impressions: 892100, cpc: 0, cpm: 3.22, ctr: 0.92, roas: 0, trend: [45,50,48,55,60,58,62] },
+  { id: 7, name: "🛒 DPA – All Products Catalog", active: true, delivery: "Active", deliverySub: "Delivering normally", objective: "Sales", budget: 6000, spent: 4521.88, results: 2310, reach: 312450, impressions: 624800, cpc: 0.95, cpm: 7.24, ctr: 3.14, roas: 6.12, trend: [50,55,48,60,58,65,62] },
+  { id: 8, name: "📱 App Install – iOS Campaign", active: false, delivery: "Paused", deliverySub: "Budget depleted", objective: "App promotion", budget: 2000, spent: 2000.00, results: 1245, reach: 189400, impressions: 345200, cpc: 1.61, cpm: 5.79, ctr: 2.26, roas: 0, trend: [35,40,45,50,48,42,0] },
+  { id: 9, name: "💬 Messenger Ads – Support", active: true, delivery: "Active", deliverySub: "Learning", objective: "Engagement", budget: 1200, spent: 412.76, results: 834, reach: 56780, impressions: 89400, cpc: 0.49, cpm: 4.62, ctr: 4.21, roas: 0, trend: [5,12,18,15,22,25,28] },
+  { id: 10, name: "🎉 Event Promo – Summer Kickoff", delivery: "Draft", deliverySub: "Not published", active: false, objective: "Awareness", budget: 3500, spent: 0, results: 0, reach: 0, impressions: 0, cpc: 0, cpm: 0, ctr: 0, roas: 0, trend: [0,0,0,0,0,0,0] },
+];
+
+let selectedRows = new Set();
+let selectedObjective = 'Engagement';
+
+// ===== RENDER TABLE =====
+function renderTable(data) {
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = data.map(c => {
+    const isSelected = selectedRows.has(c.id);
+    const pct = c.budget > 0 ? Math.min((c.spent / c.budget) * 100, 100) : 0;
+    const barColor = pct > 90 ? '#FA383E' : pct > 70 ? '#F7B928' : '#31A24C';
+    const deliveryClass = c.delivery === 'Active' ? 'status-active' :
+      c.delivery === 'Paused' ? 'status-paused' :
+      c.delivery === 'Draft' ? 'status-draft' :
+      c.delivery === 'Error' ? 'status-error' : 'status-completed';
+
+    return `<tr class="${isSelected ? 'selected' : ''}" data-id="${c.id}">
+      <td><div class="row-checkbox ${isSelected ? 'checked' : ''}" onclick="toggleRow(${c.id}, event)"></div></td>
+      <td><div class="toggle-switch ${c.active ? 'on' : ''}" onclick="toggleCampaign(${c.id}, event)"></div></td>
+      <td><span class="campaign-name" onclick="openPanel(${c.id})">${c.name}</span></td>
+      <td><div class="delivery-col">
+        <span class="status-badge ${deliveryClass}"><span class="dot"></span>${c.delivery}</span>
+        <span class="delivery-sub">${c.deliverySub}</span>
+      </div></td>
+      <td>${c.objective}</td>
+      <td class="num"><span class="inline-edit" contenteditable="true" onblur="updateBudget(${c.id}, this)">$${c.budget.toLocaleString('en-US', {minimumFractionDigits:2})}</span></td>
+      <td class="num">$${c.spent.toLocaleString('en-US', {minimumFractionDigits:2})}</td>
+      <td><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;min-width:32px">${pct.toFixed(0)}%</span><div class="budget-bar-bg"><div class="budget-bar-fill" style="width:${pct}%;background:${barColor}"></div></div></div></td>
+      <td class="num">${c.results > 0 ? c.results.toLocaleString() : '—'}</td>
+      <td class="num">${c.reach > 0 ? c.reach.toLocaleString() : '—'}</td>
+      <td class="num">${c.impressions > 0 ? c.impressions.toLocaleString() : '—'}</td>
+      <td class="num">${c.cpc > 0 ? '$'+c.cpc.toFixed(2) : '—'}</td>
+      <td class="num">${c.cpm > 0 ? '$'+c.cpm.toFixed(2) : '—'}</td>
+      <td class="num">${c.ctr > 0 ? c.ctr.toFixed(2)+'%' : '—'}</td>
+      <td class="num">${c.roas > 0 ? c.roas.toFixed(2)+'x' : '—'}</td>
+      <td><div class="sparkline-cell">${generateSparkline(c.trend, c.active)}</div></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('rowCount').textContent = `Showing ${data.length} of ${campaigns.length} campaigns`;
+}
+
+function generateSparkline(data, active) {
+  const h = 28, w = 76;
+  const max = Math.max(...data, 1);
+  const points = data.map((v, i) => `${(i / (data.length - 1)) * w},${h - (v / max) * h}`).join(' ');
+  const color = active ? '#1877F2' : '#8A8D91';
+  const fillPoints = `0,${h} ${points} ${w},${h}`;
+  return `<svg viewBox="0 0 ${w} ${h}">
+    <polygon points="${fillPoints}" fill="${color}" fill-opacity="0.08"/>
+    <polyline points="${points}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+// ===== METRICS BAR =====
+function renderMetrics() {
+  const active = campaigns.filter(c => c.active);
+  const totalSpent = campaigns.reduce((s, c) => s + c.spent, 0);
+  const totalResults = campaigns.reduce((s, c) => s + c.results, 0);
+  const totalReach = campaigns.reduce((s, c) => s + c.reach, 0);
+  const totalImpressions = campaigns.reduce((s, c) => s + c.impressions, 0);
+  const avgCPC = campaigns.filter(c => c.cpc > 0).reduce((s, c) => s + c.cpc, 0) / campaigns.filter(c => c.cpc > 0).length;
+  const avgCTR = campaigns.filter(c => c.ctr > 0).reduce((s, c) => s + c.ctr, 0) / campaigns.filter(c => c.ctr > 0).length;
+  const avgROAS = campaigns.filter(c => c.roas > 0).reduce((s, c) => s + c.roas, 0) / campaigns.filter(c => c.roas > 0).length;
+
+  const metrics = [
+    { label: 'Active', value: active.length, change: '+2', dir: 'up' },
+    { label: 'Amount Spent', value: '$'+totalSpent.toLocaleString('en-US',{minimumFractionDigits:2}), change: '+12.4%', dir: 'up' },
+    { label: 'Results', value: totalResults.toLocaleString(), change: '+8.2%', dir: 'up' },
+    { label: 'Reach', value: (totalReach/1000).toFixed(0)+'K', change: '+15.1%', dir: 'up' },
+    { label: 'Impressions', value: (totalImpressions/1000000).toFixed(2)+'M', change: '+11.7%', dir: 'up' },
+    { label: 'Avg. CPC', value: '$'+avgCPC.toFixed(2), change: '-3.1%', dir: 'down' },
+    { label: 'Avg. CTR', value: avgCTR.toFixed(2)+'%', change: '+0.4%', dir: 'up' },
+    { label: 'Avg. ROAS', value: avgROAS.toFixed(2)+'x', change: '+0.8x', dir: 'up' },
+  ];
+
+  document.getElementById('metricsBar').innerHTML = metrics.map(m =>
+    `<div class="metric-item">
+      <span class="metric-label">${m.label}</span>
+      <span class="metric-value">${m.value}</span>
+      <span class="metric-change ${m.dir === 'up' ? (m.label === 'Avg. CPC' ? 'down' : 'up') : (m.label === 'Avg. CPC' ? 'up' : 'down')}">${m.dir === 'up' ? '↑' : '↓'} ${m.change}</span>
+    </div>`
+  ).join('');
+}
+
+// ===== INTERACTIONS =====
+function toggleRow(id, e) {
+  e.stopPropagation();
+  if (selectedRows.has(id)) selectedRows.delete(id);
+  else selectedRows.add(id);
+  renderTable(campaigns);
+}
+
+function toggleSelectAll() {
+  const el = document.getElementById('selectAll');
+  if (selectedRows.size === campaigns.length) {
+    selectedRows.clear();
+    el.classList.remove('checked');
+  } else {
+    campaigns.forEach(c => selectedRows.add(c.id));
+    el.classList.add('checked');
+  }
+  renderTable(campaigns);
+}
+
+function toggleCampaign(id, e) {
+  e.stopPropagation();
+  const c = campaigns.find(x => x.id === id);
+  if (c.delivery === 'Draft') {
+    showToast('Publish the campaign before enabling it');
+    return;
+  }
+  c.active = !c.active;
+  c.delivery = c.active ? 'Active' : 'Paused';
+  c.deliverySub = c.active ? 'Delivering normally' : 'Paused by user';
+  renderTable(campaigns);
+  renderMetrics();
+  showToast(`Campaign ${c.active ? 'turned on' : 'paused'}`);
+}
+
+function updateBudget(id, el) {
+  const c = campaigns.find(x => x.id === id);
+  const val = parseFloat(el.textContent.replace(/[^0-9.]/g, ''));
+  if (!isNaN(val) && val > 0) {
+    c.budget = val;
+    renderTable(campaigns);
+    renderMetrics();
+    showToast('Budget updated to $' + val.toLocaleString('en-US', {minimumFractionDigits:2}));
+  }
+}
+
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = campaigns.filter(c => c.name.toLowerCase().includes(q) || c.objective.toLowerCase().includes(q));
+  renderTable(filtered);
+}
+
+function sortTable(key) {
+  campaigns.sort((a, b) => {
+    if (typeof a[key] === 'string') return a[key].localeCompare(b[key]);
+    return b[key] - a[key];
+  });
+  renderTable(campaigns);
+}
+
+function toggleFilter(el) {
+  document.querySelectorAll('.filter-chip').forEach(f => f.classList.remove('active'));
+  el.classList.add('active');
+  const label = el.textContent.trim().toLowerCase();
+  if (label.includes('all')) { renderTable(campaigns); return; }
+  const filtered = campaigns.filter(c => c.delivery.toLowerCase() === label);
+  renderTable(filtered);
+}
+
+function toggleDropdown(id) {
+  const menu = document.getElementById(id);
+  menu.classList.toggle('show');
+  setTimeout(() => {
+    document.addEventListener('click', function handler() {
+      menu.classList.remove('show');
+      document.removeEventListener('click', handler);
+    });
+  }, 10);
+}
+
+function switchView(btn) {
+  document.querySelectorAll('.tab-level-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.sec-nav-tab').forEach(t => t.classList.remove('active'));
+  const matching = document.querySelector(`.sec-nav-tab[data-tab="${btn.dataset.view}"]`);
+  if (matching) matching.classList.add('active');
+  showToast(`Switched to ${btn.textContent} view`);
+}
+
+function handleDelete() {
+  if (selectedRows.size === 0) { showToast('Select campaigns to delete'); return; }
+  const count = selectedRows.size;
+  selectedRows.forEach(id => {
+    const idx = campaigns.findIndex(c => c.id === id);
+    if (idx > -1) campaigns.splice(idx, 1);
+  });
+  selectedRows.clear();
+  renderTable(campaigns);
+  renderMetrics();
+  showToast(`${count} campaign(s) deleted`);
+}
+
+// ===== SIDE PANEL =====
+function openPanel(id) {
+  const c = campaigns.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('panelTitle').textContent = c.name;
+  
+  const chartH = 120, chartW = 380;
+  const max = Math.max(...c.trend, 1);
+  const points = c.trend.map((v, i) => `${(i / (c.trend.length - 1)) * chartW},${chartH - (v / max) * chartH}`).join(' ');
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+  document.getElementById('panelBody').innerHTML = `
+    <div class="panel-section">
+      <div class="panel-section-title">Performance (Last 7 Days)</div>
+      <div class="panel-chart-placeholder">
+        <svg viewBox="0 0 ${chartW} ${chartH}" style="width:100%;height:100%;">
+          ${[0,0.25,0.5,0.75,1].map(p => `<line x1="0" y1="${chartH*p}" x2="${chartW}" y2="${chartH*p}" stroke="#E4E6EB" stroke-width="0.5"/>`).join('')}
+          <polygon points="0,${chartH} ${points} ${chartW},${chartH}" fill="#1877F2" fill-opacity="0.08"/>
+          <polyline points="${points}" fill="none" stroke="#1877F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          ${c.trend.map((v, i) => `<circle cx="${(i/(c.trend.length-1))*chartW}" cy="${chartH-(v/max)*chartH}" r="3" fill="#1877F2"/>`).join('')}
+          ${days.map((d, i) => `<text x="${(i/(days.length-1))*chartW}" y="${chartH+14}" text-anchor="middle" fill="#8A8D91" font-size="10">${d}</text>`).join('')}
+        </svg>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="panel-section-title">Key Metrics</div>
+      <div class="panel-stat-grid">
+        <div class="panel-stat"><div class="label">Results</div><div class="value">${c.results.toLocaleString()}</div></div>
+        <div class="panel-stat"><div class="label">Reach</div><div class="value">${c.reach.toLocaleString()}</div></div>
+        <div class="panel-stat"><div class="label">Amount Spent</div><div class="value">$${c.spent.toLocaleString('en-US',{minimumFractionDigits:2})}</div></div>
+        <div class="panel-stat"><div class="label">Budget</div><div class="value">$${c.budget.toLocaleString('en-US',{minimumFractionDigits:2})}</div></div>
+        <div class="panel-stat"><div class="label">CPC</div><div class="value">${c.cpc > 0 ? '$'+c.cpc.toFixed(2) : '—'}</div></div>
+        <div class="panel-stat"><div class="label">CTR</div><div class="value">${c.ctr > 0 ? c.ctr.toFixed(2)+'%' : '—'}</div></div>
+        <div class="panel-stat"><div class="label">CPM</div><div class="value">${c.cpm > 0 ? '$'+c.cpm.toFixed(2) : '—'}</div></div>
+        <div class="panel-stat"><div class="label">ROAS</div><div class="value">${c.roas > 0 ? c.roas.toFixed(2)+'x' : '—'}</div></div>
+      </div>
+    </div>
+    <div class="panel-section">
+      <div class="panel-section-title">Details</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light)">
+          <span style="color:var(--text-tertiary)">Objective</span><span style="font-weight:500">${c.objective}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light)">
+          <span style="color:var(--text-tertiary)">Status</span><span style="font-weight:500">${c.delivery}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light)">
+          <span style="color:var(--text-tertiary)">Buying Type</span><span style="font-weight:500">Auction</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light)">
+          <span style="color:var(--text-tertiary)">Impressions</span><span style="font-weight:500">${c.impressions.toLocaleString()}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;">
+          <span style="color:var(--text-tertiary)">Created</span><span style="font-weight:500">Mar ${Math.floor(Math.random()*15)+1}, 2026</span>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('panelOverlay').classList.add('open');
+  document.getElementById('sidePanel').classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('panelOverlay').classList.remove('open');
+  document.getElementById('sidePanel').classList.remove('open');
+}
+
+// ===== CREATE MODAL =====
+function openCreateModal() {
+  document.getElementById('createModal').classList.add('open');
+  document.getElementById('newCampaignName').focus();
+}
+
+function closeCreateModal() {
+  document.getElementById('createModal').classList.remove('open');
+}
+
+function selectObjective(el, name) {
+  document.querySelectorAll('.objective-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedObjective = name;
+}
+
+function createCampaign() {
+  const name = document.getElementById('newCampaignName').value.trim();
+  if (!name) { showToast('Please enter a campaign name'); return; }
+  const budgetVal = parseFloat(document.getElementById('campaignBudgetInput').value.replace(/[^0-9.]/g, '')) || 1000;
+  const newId = Math.max(...campaigns.map(c => c.id)) + 1;
+  campaigns.unshift({
+    id: newId, name: name, active: false, delivery: 'Draft', deliverySub: 'Not published',
+    objective: selectedObjective, budget: budgetVal, spent: 0, results: 0,
+    reach: 0, impressions: 0, cpc: 0, cpm: 0, ctr: 0, roas: 0,
+    trend: [0,0,0,0,0,0,0]
+  });
+  closeCreateModal();
+  renderTable(campaigns);
+  renderMetrics();
+  showToast(`Campaign "${name}" created as draft`);
+  document.getElementById('newCampaignName').value = '';
+  document.getElementById('campaignBudgetInput').value = '';
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ===== INIT =====
+renderTable(campaigns);
+renderMetrics();
+
+// Close dropdown on outside click
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closePanel();
+    closeCreateModal();
+  }
+});
+
+// Tab navigation
+document.querySelectorAll('.sec-nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.sec-nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const matching = document.querySelector(`.tab-level-btn[data-view="${tab.dataset.tab}"]`);
+    if (matching) {
+      document.querySelectorAll('.tab-level-btn').forEach(b => b.classList.remove('active'));
+      matching.classList.add('active');
+    }
+    showToast(`Viewing ${tab.textContent}`);
+  });
+});
+</script>
+</body>
+</html>
